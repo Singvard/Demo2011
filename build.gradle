@@ -5,14 +5,26 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
-    testImplementation 'com.codeborne:selenide:7.9.4'
+    testImplementation 'com.codeborne:selenide:7.12.1'
+
+    // https://mvnrepository.com/artifact/org.slf4j/slf4j-api
+    testImplementation("org.slf4j:slf4j-api:2.0.17")
+    // https://mvnrepository.com/artifact/ch.qos.logback/logback-classic
+    testImplementation("ch.qos.logback:logback-classic:1.5.21")
 }
 
 test {
